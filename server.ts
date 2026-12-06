@@ -132,9 +132,11 @@ app.get('/games', requireLogin, async (req: GamesRequest, res) => {
 app.get('/favorites', requireLogin, async (req: FavPageRequest, res) => {
     const username = req.session.username!;
         const favs = await favsDAO.getFavsByUsername(username);
+        // console.log(favs);
         const results = req.query.team_name
             ? await teamDAO.searchByName(req.query.team_name)
             : [];
+        // console.log(results);
         const teams = await teamDAO.getAllTeams();
         res.send(get_favorites(favs, results, req.query.team_name ?? '', teams));
 });
@@ -161,14 +163,14 @@ app.post('/favorites/remove', requireLogin, async (req, res) => {
 
 app.get('/teams', requireLogin, async (req, res) => {
     const teams = await teamDAO.getAllTeams();
-    if (!teams) {
+    if (teams.length === 0) {
         res.status(404).send('Teams missing');
         return;
     }
     res.status(200).send(get_teams(teams));
 });
 
-app.get('/teams:team_id', requireLogin, async (req: TeamPageRequest, res: express.Response) => {
+app.get('/teams/:team_id', requireLogin, async (req: TeamPageRequest, res: express.Response) => {
     const { team_id } = req.params;
 
     if (!team_id) {
@@ -182,7 +184,8 @@ app.get('/teams:team_id', requireLogin, async (req: TeamPageRequest, res: expres
         return;
     }
     const games = await gameDAO.getGamesByTeamId(team_id);
-    res.status(200).send(get_team_games(team, games));
+    const teams = await teamDAO.getAllTeams();
+    res.status(200).send(get_team_games(team, games, teams));
 });
 
 app.listen(port, () => {

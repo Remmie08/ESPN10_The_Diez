@@ -1,0 +1,98 @@
+
+.favorites-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    max-width: 420px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: #d00;
+}
+
+.search-form button {
+    padding: 8px 14px;
+    font-size: 14px;
+    border: 1px solid #222;
+    border-radius: 4px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+}
+
+.favorites-page .game-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+}
+
+.favorites-page .team-card form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.favorites-page .team-card img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.favorites-page .team-card span {
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 32px;
+}
+
+.favorites-page .team-card button {
+    width: 100%;
+    padding: 6px 0;
+    font-size: 13px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+}
+
+.favorites-page .team-card button:hover {
+    background: #222;
+    color: #fff;
+    border-color: #222;
+}
+
+.favorites-page .team-card.is-fav button {
+    color: #d00;
+    border-color: #d00;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.favorites-page .team-card.is-fav button:hover {
+    background: #d00;
+    color: #fff;
+}
+
+.no-favs {
+    text-align: center;
+    color: #777;
+    padding: 30px 0;
+}
